@@ -1,9 +1,8 @@
 export interface Env {
+	API_KEY: string,
+	TARGET_URL: string,
 	ALLOWED_ORIGIN: string;
 }
-
-const API_KEY = "web:a60a5a3f32a6e31ba00e5aa34257ec52";
-const TARGET_BASE = "https://nps.sushiro.jp"; // 请确认这是正确的域名
 
 export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -32,13 +31,13 @@ export default {
 			}
 
 			// 3. 构造请求转发给 Sushiro
-			const targetUrl = `${TARGET_BASE}/api/v1/surveys/${endpoint}`;
+			const targetUrl = `${env.TARGET_URL}/api/v1/surveys/${endpoint}`;
 
 			const sushiroResponse = await fetch(targetUrl, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
-					"Authorization": `Bearer ${API_KEY}`,
+					"Authorization": `Bearer ${env.API_KEY}`,
 					// 伪装成 iOS Safari
 					"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1"
 				},
