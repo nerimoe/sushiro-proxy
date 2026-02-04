@@ -45,7 +45,7 @@ export default {
 			});
 
 			// 4. 返回结果给前端
-			const data = await sushiroResponse.text(); // 先取 text 以防 JSON 解析失败
+			const data = await sushiroResponse.text();
 
 			return new Response(data, {
 				status: sushiroResponse.status,
