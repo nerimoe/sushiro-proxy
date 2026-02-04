@@ -28,11 +28,6 @@
 	 * https://developers.cloudflare.com/workers/configuration/secrets/
 	 */
 	// "vars": {  "MY_VARIABLE": "production_value" }
-	"vars": {
-		"ALLOWED_ORIGIN": "${ALLOWED_ORIGIN}",
-		"API_KEY": "${API_KEY}",
-		"TARGET_URL": "${TARGET_URL}"
-	}
 	/**
 	 * Static Assets
 	 * https://developers.cloudflare.com/workers/static-assets/binding/
