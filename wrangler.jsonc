@@ -29,9 +29,9 @@
 	 */
 	// "vars": {  "MY_VARIABLE": "production_value" }
 	"vars": {
-		"ALLOWED_ORIGIN": "*",
-		"API_KEY": "",
-		"TARGET_URL": ""
+		"ALLOWED_ORIGIN": "${ALLOWED_ORIGIN}",
+		"API_KEY": "${API_KEY}",
+		"TARGET_URL": "${TARGET_URL}"
 	}
 	/**
 	 * Static Assets
